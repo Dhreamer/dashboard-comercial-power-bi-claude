@@ -1,6 +1,6 @@
 # Dashboard Comercial Executivo | Power BI + Claude IA
 
-Projeto prático desenvolvido durante o curso [Power BI + Claude — Dashboards com IA do Zero ao Avançado](https://www.udemy.com/course/power-bi-claude-dashboards-com-ia-do-zero-ao-avancado/).
+Projeto prático desenvolvido durante o curso Power BI + Claude — Dashboards com IA do Zero ao Avançado.
 
 O objetivo é demonstrar o planejamento e a construção de um dashboard executivo comercial interativo, com indicadores para apoiar gestores comerciais e diretoria no acompanhamento de vendas, vendedores e produtos.
 
