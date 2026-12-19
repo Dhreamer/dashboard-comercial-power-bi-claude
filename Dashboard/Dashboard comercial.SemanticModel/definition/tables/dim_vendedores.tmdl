@@ -1,0 +1,94 @@
+table dim_vendedores
+	lineageTag: d08ccdd0-9745-4f27-ba41-4d0b24745d70
+
+	column ID_Vendedor
+		dataType: string
+		lineageTag: 90c22e5b-9609-4c31-b380-8c6717fdd951
+		summarizeBy: none
+		sourceColumn: ID_Vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: 654edc83-5ded-4e63-bd54-689216f8fa2c
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipe
+		dataType: string
+		lineageTag: b707f50e-8cad-4d5a-a307-b3ffdb62dde0
+		summarizeBy: none
+		sourceColumn: Equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gerente
+		dataType: string
+		lineageTag: 007fb871-ebcc-4924-b9b8-9cb6f5b57e00
+		summarizeBy: none
+		sourceColumn: Gerente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 9b29c177-7983-4e11-ad61-75ec36b63bb4
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Admissao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7e2912dc-d8c0-4b9e-8b51-8a86e4ea191b
+		summarizeBy: none
+		sourceColumn: Data_Admissao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Meta_Anual
+		dataType: double
+		formatString: 0
+		lineageTag: 24d2067b-959f-4ec4-89ca-4b9fde7d16f9
+		summarizeBy: sum
+		sourceColumn: Meta_Anual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comissao_Pct
+		dataType: double
+		lineageTag: 67d34626-836c-4732-8dac-665cee14d3e6
+		summarizeBy: sum
+		sourceColumn: Comissao_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nivel
+		dataType: string
+		lineageTag: 9f95ae69-a15d-44cc-8b3f-e662c09bc15d
+		summarizeBy: none
+		sourceColumn: Nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vendedores = m
+		mode: import
+		source =
+				let
+				  Origem = Excel.Workbook(File.Contents("C:\Users\User\Desktop\Power BI + Claude - Dashboards com IA do Zero ao Avançado\Projeto do curso - Dashboard\Dados brutos\dim_vendedores.xlsx"), null, true),
+				  #"Navegação 1" = Origem{[Item = "dim_vendedores", Kind = "Sheet"]}[Data],
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(#"Navegação 1", [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"ID_Vendedor", type text}, {"Nome", type text}, {"Equipe", type text}, {"Gerente", type text}, {"Estado", type text}, {"Data_Admissao", type date}, {"Meta_Anual", type number}, {"Comissao_Pct", type number}, {"Nivel", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

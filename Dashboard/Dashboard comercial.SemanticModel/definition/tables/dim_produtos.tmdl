@@ -1,0 +1,92 @@
+table dim_produtos
+	lineageTag: 8bc39ca1-2a23-41cb-8ec4-335bc0ca4c0d
+
+	column ID_Produto
+		dataType: string
+		lineageTag: 8d57b901-a83b-4da9-a8d6-a88bca2f900d
+		summarizeBy: none
+		sourceColumn: ID_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Produto
+		dataType: string
+		lineageTag: a37c975f-3d38-43e1-b069-c3f691ce5560
+		summarizeBy: none
+		sourceColumn: Nome_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: c577ca6e-b508-4c20-b01b-0f9a238d02fd
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategoria
+		dataType: string
+		lineageTag: b6436a8b-ee01-4f0e-b290-9d2508474dd2
+		summarizeBy: none
+		sourceColumn: Subcategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fornecedor
+		dataType: string
+		lineageTag: d69fb799-41ae-4ed9-bea1-979d47522856
+		summarizeBy: none
+		sourceColumn: Fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Preco_Lista
+		dataType: double
+		formatString: 0
+		lineageTag: 93fb8e21-9c55-4b1a-9c05-60e17e5c4c1f
+		summarizeBy: none
+		sourceColumn: Preco_Lista
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custo_Base
+		dataType: double
+		formatString: 0
+		lineageTag: 93a36f4b-f8e2-4ae8-8b03-bc427a17ab2c
+		summarizeBy: none
+		sourceColumn: Custo_Base
+
+		annotation SummarizationSetBy = Automatic
+
+	column Margem_Alvo_Pct
+		dataType: double
+		lineageTag: fd1640f9-a6f4-4f8d-a381-0180e2d9c958
+		summarizeBy: none
+		sourceColumn: Margem_Alvo_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ativo
+		dataType: string
+		lineageTag: 0606f68f-ae85-45d2-842a-4696cad68244
+		summarizeBy: none
+		sourceColumn: Ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_produtos = m
+		mode: import
+		source =
+				let
+				  Origem = Excel.Workbook(File.Contents("C:\Users\User\Desktop\Power BI + Claude - Dashboards com IA do Zero ao Avançado\Projeto do curso - Dashboard\Dados brutos\dim_produtos.xlsx"), null, true),
+				  #"Navegação 1" = Origem{[Item = "dim_produtos", Kind = "Sheet"]}[Data],
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(#"Navegação 1", [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"ID_Produto", type text}, {"Nome_Produto", type text}, {"Categoria", type text}, {"Subcategoria", type text}, {"Fornecedor", type text}, {"Preco_Lista", type number}, {"Custo_Base", type number}, {"Margem_Alvo_Pct", type number}, {"Ativo", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

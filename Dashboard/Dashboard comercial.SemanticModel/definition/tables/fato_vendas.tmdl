@@ -1,0 +1,123 @@
+table fato_vendas
+	lineageTag: bb906f1e-5ec6-4d21-828e-24b2dad1a442
+
+	column ID_Venda
+		dataType: int64
+		formatString: 0
+		lineageTag: c3e7457f-0a23-41cd-b3a0-0ada3d15f360
+		summarizeBy: sum
+		sourceColumn: ID_Venda
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bc192b00-47e6-4520-9552-ced2709b9d77
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ID_Vendedor
+		dataType: string
+		lineageTag: e40dc148-5189-4cee-8fed-61bb3f4e7cee
+		summarizeBy: none
+		sourceColumn: ID_Vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Cliente
+		dataType: string
+		lineageTag: 0ecd5e19-c261-45b6-9a7b-969e1781f3e9
+		summarizeBy: none
+		sourceColumn: ID_Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Produto
+		dataType: string
+		lineageTag: 1ab49193-0172-4ffd-a016-1042d8988bc4
+		summarizeBy: none
+		sourceColumn: ID_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Regiao
+		dataType: string
+		lineageTag: 87ac4902-3b20-4757-b288-d01c34b15f77
+		summarizeBy: none
+		sourceColumn: ID_Regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: c3599b9a-aaee-43c4-a8c9-63779c5e9f57
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Preco_Unitario
+		dataType: double
+		lineageTag: b38c0158-6e53-46e5-ab5a-af6ca5eb50a3
+		summarizeBy: sum
+		sourceColumn: Preco_Unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Desconto_Pct
+		dataType: double
+		lineageTag: e89261c0-95de-4199-8caf-6e5ad753cf26
+		summarizeBy: sum
+		sourceColumn: Desconto_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Custo_Unitario
+		dataType: double
+		lineageTag: 26a83701-8f4e-421a-aa87-4d5d4fc4d4a7
+		summarizeBy: sum
+		sourceColumn: Custo_Unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Canal_Venda
+		dataType: string
+		lineageTag: f389f62a-fb13-4363-bc49-0cdaf24e22fa
+		summarizeBy: none
+		sourceColumn: Canal_Venda
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Pedido
+		dataType: string
+		lineageTag: a094217c-63e8-4d6d-9841-7c4e4d798b5e
+		summarizeBy: none
+		sourceColumn: Status_Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_vendas = m
+		mode: import
+		source =
+				let
+				  Origem = Excel.Workbook(File.Contents("C:\Users\User\Desktop\Power BI + Claude - Dashboards com IA do Zero ao Avançado\Projeto do curso - Dashboard\Dados brutos\fato_vendas.xlsx"), null, true),
+				  #"Navegação 1" = Origem{[Item = "fato_vendas", Kind = "Sheet"]}[Data],
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(#"Navegação 1", [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"ID_Venda", Int64.Type}, {"Data", type date}, {"ID_Vendedor", type text}, {"ID_Cliente", type text}, {"ID_Produto", type text}, {"ID_Regiao", type text}, {"Quantidade", Int64.Type}, {"Preco_Unitario", type number}, {"Desconto_Pct", type number}, {"Custo_Unitario", type number}, {"Canal_Venda", type text}, {"Status_Pedido", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

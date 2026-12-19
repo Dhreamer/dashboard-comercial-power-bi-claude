@@ -1,0 +1,22 @@
+relationship AutoDetected_f5b25c74-7719-4213-9d4d-703860761d6d
+	fromColumn: fato_vendas.ID_Produto
+	toColumn: dim_produtos.ID_Produto
+
+relationship AutoDetected_d3ce8a2a-c1b5-4f22-8349-b699bf13b56c
+	fromColumn: fato_vendas.ID_Vendedor
+	toColumn: dim_vendedores.ID_Vendedor
+
+relationship dCalendario_fato_vendas_Data
+	fromColumn: fato_vendas.Data
+	toColumn: dCalendario.Date
+
+relationship dCalendario_dim_vendedores_DataAdmissao
+	isActive: false
+	fromColumn: dim_vendedores.Data_Admissao
+	toColumn: dCalendario.Date
+
+relationship e2283ac0-de46-4bfc-a4b9-5725e2ccbc79
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.Date
+	toColumn: LocalDateTable_b6634689-28ee-4bfc-b670-149a6ceacb69.Date
+

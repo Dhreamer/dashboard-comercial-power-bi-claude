@@ -1,0 +1,176 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "817e713b5720cc2a3377",
+  "displayName": "Vendedores",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'segunda_tela.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "segunda_tela20440246377166604.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "e53bdfa698cd012c9800",
+      "target": "b98442beab318189e86a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e53bdfa698cd012c9800",
+      "target": "2b7e37e68a42a25c0a0b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e53bdfa698cd012c9800",
+      "target": "39198ae1bce9b8133080",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e53bdfa698cd012c9800",
+      "target": "8908d44b287ea6293c77",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e53bdfa698cd012c9800",
+      "target": "f286ceda6cb961628598",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e53bdfa698cd012c9800",
+      "target": "d64f1c9e006b797546c0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e53bdfa698cd012c9800",
+      "target": "d6c8c39c61a603b366c4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f9570232d0eb7ded1e8",
+      "target": "b98442beab318189e86a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f9570232d0eb7ded1e8",
+      "target": "2b7e37e68a42a25c0a0b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f9570232d0eb7ded1e8",
+      "target": "39198ae1bce9b8133080",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f9570232d0eb7ded1e8",
+      "target": "8908d44b287ea6293c77",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f9570232d0eb7ded1e8",
+      "target": "d64f1c9e006b797546c0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f9570232d0eb7ded1e8",
+      "target": "f286ceda6cb961628598",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5f9570232d0eb7ded1e8",
+      "target": "d6c8c39c61a603b366c4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3ff71af69e77a0d28c03",
+      "target": "b98442beab318189e86a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3ff71af69e77a0d28c03",
+      "target": "d64f1c9e006b797546c0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3ff71af69e77a0d28c03",
+      "target": "2b7e37e68a42a25c0a0b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3ff71af69e77a0d28c03",
+      "target": "39198ae1bce9b8133080",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3ff71af69e77a0d28c03",
+      "target": "f286ceda6cb961628598",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3ff71af69e77a0d28c03",
+      "target": "d6c8c39c61a603b366c4",
+      "type": "NoFilter"
+    }
+  ]
+}

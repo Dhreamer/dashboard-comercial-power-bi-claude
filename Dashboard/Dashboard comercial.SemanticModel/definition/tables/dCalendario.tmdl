@@ -1,0 +1,108 @@
+table dCalendario
+	lineageTag: c2562568-7f92-4a10-a565-634f8ced3b2e
+
+	column Date
+		lineageTag: 400d018a-09e8-4a29-90a0-1c8c0d095d69
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variação
+			isDefault
+			relationship: e2283ac0-de46-4bfc-a4b9-5725e2ccbc79
+			defaultHierarchy: LocalDateTable_b6634689-28ee-4bfc-b670-149a6ceacb69.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		lineageTag: 8bba0e8d-3fcc-4411-aaa4-e8dfb8ed2da9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 92543f9f-8e7c-4598-95ad-fd136c76d24d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoTrimestre
+		lineageTag: ac9c5bef-66ae-4981-bca6-d02a5eeccfff
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnoTrimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		lineageTag: 02da9c90-0ad4-4a6c-86cf-62246cefd27c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MesNumero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: d1fdb613-f54f-45d0-b665-135eb9aadc1f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: MesNumero
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		lineageTag: aabf64a5-c044-4861-b74a-67d07e1aed81
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnoMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		lineageTag: 5ef2e69a-53d0-4ede-9d13-378d6a19330a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaSemanaNumero
+		lineageTag: fcc58222-38b1-4f30-83ca-8cef2a1b2109
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DiaSemanaNumero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaSemana
+		lineageTag: 19d81b6b-eaf8-4abf-90ec-da7c5e56d4e8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DiaSemana]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = calculated
+		mode: import
+		source =
+				VAR DataMinima = MINX(ALL(fato_vendas), fato_vendas[Data])
+				VAR DataMaxima = MAXX(ALL(fato_vendas), fato_vendas[Data])
+				RETURN
+				ADDCOLUMNS(
+				    CALENDAR(DataMinima, DataMaxima),
+				    "Ano", YEAR([Date]),
+				    "Trimestre", "T" & FORMAT([Date], "Q"),
+				    "AnoTrimestre", FORMAT([Date], "YYYY") & "-T" & FORMAT([Date], "Q"),
+				    "MesNumero", MONTH([Date]),
+				    "Mes", FORMAT([Date], "MMMM"),
+				    "AnoMes", FORMAT([Date], "YYYY-MM"),
+				    "Dia", DAY([Date]),
+				    "DiaSemanaNumero", WEEKDAY([Date], 2),
+				    "DiaSemana", FORMAT([Date], "dddd")
+				)
+

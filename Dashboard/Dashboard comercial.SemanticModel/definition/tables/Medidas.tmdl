@@ -1,0 +1,195 @@
+table Medidas
+	lineageTag: 429d1ead-74c2-4d64-9a6f-1aa2d2f12086
+
+	measure 'Receita Total' =
+			SUMX(
+			    fato_vendas,
+			    fato_vendas[Quantidade] * fato_vendas[Preco_Unitario]
+			)
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: 2a3732d0-c112-4936-9833-3fdd3d72788c
+
+	measure '% Variação Ano da Receita' =
+			VAR ReceitaAnoAtual = CALCULATE([Receita Total], DATESYTD(dCalendario[Date]))
+			VAR ReceitaAnoAnterior = CALCULATE([Receita Total], DATESYTD(SAMEPERIODLASTYEAR(dCalendario[Date])))
+			RETURN DIVIDE(ReceitaAnoAtual - ReceitaAnoAnterior, ReceitaAnoAnterior)
+		formatString: 0.0%
+		displayFolder: Indicadores do Dashboard
+		lineageTag: b7b71f26-fe82-4116-b385-e44c7ece0bcc
+
+	measure 'Ticket Médio' = DIVIDE([Receita Total],[Quantidade de Pedidos])
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: f2df6220-25a2-4428-90e0-76939b2907b8
+
+	measure '% Variação Ticket Médio' =
+			VAR TicketAnoAtual = CALCULATE([Ticket Médio], DATESYTD(dCalendario[Date]))
+			VAR TicketAnoAnterior = CALCULATE([Ticket Médio], DATESYTD(SAMEPERIODLASTYEAR(dCalendario[Date])))
+			RETURN DIVIDE(TicketAnoAtual - TicketAnoAnterior, TicketAnoAnterior)
+		formatString: 0.0%
+		displayFolder: Indicadores do Dashboard
+		lineageTag: 7ab428cc-525c-430d-830b-f58bdf69e8c5
+
+	measure '% Variação Desconto' =
+			VAR DescontoAnoAtual = CALCULATE([Descontos Concedidos], DATESYTD(dCalendario[Date]))
+			VAR DescontoAnoAnterior = CALCULATE([Descontos Concedidos], DATESYTD(SAMEPERIODLASTYEAR(dCalendario[Date])))
+			RETURN DIVIDE(DescontoAnoAtual - DescontoAnoAnterior, DescontoAnoAnterior)
+		formatString: 0.0%
+		displayFolder: Indicadores do Dashboard
+		lineageTag: e6421081-9069-4591-b34e-340ef73b4cee
+
+	measure 'Descontos Concedidos' = SUMX(fato_vendas, fato_vendas[Quantidade] * fato_vendas[Preco_Unitario] * fato_vendas[Desconto_Pct])
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: c69830b2-7af9-4d3b-93b3-804bc8ebf125
+
+	measure '% Variação Pedidos' =
+			VAR PedidosAnoAtual = CALCULATE([Quantidade de Pedidos], DATESYTD(dCalendario[Date]))
+			VAR PedidosAnoAnterior = CALCULATE([Quantidade de Pedidos], DATESYTD(SAMEPERIODLASTYEAR(dCalendario[Date])))
+			RETURN DIVIDE(PedidosAnoAtual - PedidosAnoAnterior, PedidosAnoAnterior)
+		formatString: 0.0%
+		displayFolder: Indicadores do Dashboard
+		lineageTag: f5ed90b5-32de-4eba-b330-9d009eb46c83
+
+	measure 'Melhor Vendedor' =
+			VAR RankingVendedores = TOPN(1, ADDCOLUMNS(ALLSELECTED(dim_vendedores[Nome]), "@Receita", [Receita Total]), [@Receita], DESC, dim_vendedores[Nome], ASC)
+			RETURN CONCATENATEX(RankingVendedores, dim_vendedores[Nome], ", ")
+		displayFolder: Indicadores do Dashboard
+		lineageTag: c98c746e-dddb-4c8b-baf8-5011be855ef1
+
+	measure '% Variação Comissão' =
+			VAR ComissaoAnoAtual = CALCULATE([Total Comissão], DATESYTD(dCalendario[Date]))
+			VAR ComissaoAnoAnterior = CALCULATE([Total Comissão], DATESYTD(SAMEPERIODLASTYEAR(dCalendario[Date])))
+			RETURN DIVIDE(ComissaoAnoAtual - ComissaoAnoAnterior, ComissaoAnoAnterior)
+		formatString: 0.0%
+		displayFolder: Indicadores do Dashboard
+		lineageTag: 851b979d-c2e8-4cfe-8f8c-7120872b5022
+
+	measure 'Melhor Equipe' =
+			VAR RankingEquipes = TOPN(1, ADDCOLUMNS(ALLSELECTED(dim_vendedores[Equipe]), "@Receita", [Receita Total]), [@Receita], DESC, dim_vendedores[Equipe], ASC)
+			RETURN CONCATENATEX(RankingEquipes, dim_vendedores[Equipe], ", ")
+		displayFolder: Indicadores do Dashboard
+		lineageTag: b83e452f-a443-4fb3-8c99-c47d11319d31
+
+	measure 'Receita Total Equipe' =
+			VAR RankingEquipes =
+			    TOPN(
+			        1,
+			        ADDCOLUMNS(
+			            ALLSELECTED(dim_vendedores[Equipe]),
+			            "@Receita", CALCULATE([Receita Total])
+			        ),
+			        [@Receita], DESC,
+			        dim_vendedores[Equipe], ASC
+			    )
+			RETURN
+			    MAXX(RankingEquipes, [@Receita])
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: bd4f9b28-e5e1-4cc6-b003-541434d05f8c
+
+	measure 'Receita Total Vendedor' =
+			VAR RankingVendedores =
+			    TOPN(
+			        1,
+			        ADDCOLUMNS(
+			            ALLSELECTED(dim_vendedores[ID_Vendedor]),
+			            "@Receita", CALCULATE([Receita Total])
+			        ),
+			        [@Receita], DESC,
+			        dim_vendedores[ID_Vendedor], ASC
+			    )
+			RETURN
+			    MAXX(RankingVendedores, [@Receita])
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: e9e8bb4b-6aed-4184-8d3a-94f583222921
+
+	measure 'Melhor Produto' =
+			VAR RankingProdutos = TOPN(1, ADDCOLUMNS(ALLSELECTED(dim_produtos[Nome_Produto]), "@Receita", [Receita Total]), [@Receita], DESC, dim_produtos[Nome_Produto], ASC)
+			RETURN CONCATENATEX(RankingProdutos, dim_produtos[Nome_Produto], ", ")
+		displayFolder: Indicadores do Dashboard
+		lineageTag: a16f9fed-a839-4d92-a546-14b1088ee723
+
+	measure 'Receita Total Produto' =
+			VAR RankingProdutos =
+			    TOPN(
+			        1,
+			        ADDCOLUMNS(
+			            ALLSELECTED(dim_produtos[ID_Produto]),
+			            "@Receita", CALCULATE([Receita Total])
+			        ),
+			        [@Receita], DESC,
+			        dim_produtos[ID_Produto], ASC
+			    )
+			RETURN
+			    MAXX(RankingProdutos, [@Receita])
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: 248bfe28-0b36-41a8-977d-61c22fc83d48
+
+	measure 'Melhor Categoria' =
+			VAR RankingCategorias = TOPN(1, ADDCOLUMNS(ALLSELECTED(dim_produtos[Categoria]), "@Receita", [Receita Total]), [@Receita], DESC, dim_produtos[Categoria], ASC)
+			RETURN CONCATENATEX(RankingCategorias, dim_produtos[Categoria], ", ")
+		displayFolder: Indicadores do Dashboard
+		lineageTag: fb73eab0-ced5-4b19-b814-f040984e2742
+
+	measure 'Receita Total Categoria' =
+			VAR RankingCategorias =
+			    TOPN(
+			        1,
+			        ADDCOLUMNS(
+			            ALLSELECTED(dim_produtos[Categoria]),
+			            "@Receita", CALCULATE([Receita Total])
+			        ),
+			        [@Receita], DESC,
+			        dim_produtos[Categoria], ASC
+			    )
+			RETURN
+			    MAXX(RankingCategorias, [@Receita])
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: a710b841-b74b-400c-81a9-0c6d63df1c71
+
+	measure 'Maior Valor de Venda' = MAXX(ALLSELECTED(fato_vendas), fato_vendas[Quantidade] * fato_vendas[Preco_Unitario])
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: deb87d33-02cb-4d2e-8cf9-3a5bc77ed064
+
+	measure 'Menor Valor de Venda' = MINX(ALLSELECTED(fato_vendas), fato_vendas[Quantidade] * fato_vendas[Preco_Unitario])
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: 31940479-ad85-4952-a8a2-e67cbb96a7d4
+
+	measure 'Total Comissão' =
+			SUMX(
+			    fato_vendas,
+			    fato_vendas[Quantidade] * fato_vendas[Preco_Unitario]
+			        * RELATED(dim_vendedores[Comissao_Pct])
+			)
+		formatString: R$ #,##0.00
+		displayFolder: Indicadores do Dashboard
+		lineageTag: 4dbbc3bc-f38d-4c4c-a733-473cf1c0a701
+
+	measure 'Quantidade de Pedidos' = DISTINCTCOUNT(fato_vendas[ID_Venda])
+		formatString: #,##0
+		displayFolder: Indicadores do Dashboard
+		lineageTag: d8fc371a-fb27-4102-b9b3-4ab4985beef3
+
+	column 'Coluna 1'
+		dataType: string
+		lineageTag: 32ef55bb-eafd-4c4e-ae4f-3ed0be77886f
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				  Origem = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t])
+				in
+				  Origem
+

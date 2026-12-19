@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 255
+          },
+          "nodeIndex": "dim_produtos",
+          "nodeLineageTag": "8bc39ca1-2a23-41cb-8ec4-335bc0ca4c0d",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 397,
+            "y": 853
+          },
+          "nodeIndex": "dim_vendedores",
+          "nodeLineageTag": "d08ccdd0-9745-4f27-ba41-4d0b24745d70",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 420,
+            "y": 282
+          },
+          "nodeIndex": "fato_vendas",
+          "nodeLineageTag": "bb906f1e-5ec6-4d21-828e-24b2dad1a442",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 971,
+            "y": 300
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "c2562568-7f92-4a10-a565-634f8ced3b2e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1255,
+            "y": 480
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "429d1ead-74c2-4d64-9a6f-1aa2d2f12086",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

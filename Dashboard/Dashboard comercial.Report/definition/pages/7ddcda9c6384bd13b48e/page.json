@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "7ddcda9c6384bd13b48e",
+  "displayName": "Visão Geral",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'primeira_tela.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "primeira_tela8306104780961654.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "622e63793078c5ac81e3",
+      "target": "a5f2100be1c7074bd046",
+      "type": "NoFilter"
+    },
+    {
+      "source": "622e63793078c5ac81e3",
+      "target": "ca63f23c0b055aad600c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "622e63793078c5ac81e3",
+      "target": "a8a1603ce5d055a57773",
+      "type": "NoFilter"
+    },
+    {
+      "source": "622e63793078c5ac81e3",
+      "target": "a3454a8a255270919bb3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5e777f868d74453c1d86",
+      "target": "a5f2100be1c7074bd046",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5e777f868d74453c1d86",
+      "target": "ca63f23c0b055aad600c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5e777f868d74453c1d86",
+      "target": "a8a1603ce5d055a57773",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5e777f868d74453c1d86",
+      "target": "a3454a8a255270919bb3",
+      "type": "NoFilter"
+    }
+  ]
+}
